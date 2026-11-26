@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 42 - Contador Interactivo</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        .valor { font-size: 24px; font-weight: bold; }
+        button { padding: 8px 14px; margin-right: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Contador Interactivo</h1>
+    <p class="valor">Valor: <span id="contador">0</span></p>
+    <button id="btnSumar">+1</button>
+    <button id="btnRestar">-1</button>
+    <button id="btnReset">Reset</button>
+
+    <script>
+        let contador = 0;
+        const spanContador = document.getElementById("contador");
+
+        function actualizarVista() {
+            spanContador.textContent = contador;
+        }
+
+        document.getElementById("btnSumar").addEventListener("click", () => {
+            contador++;
+            actualizarVista();
+        });
+
+        document.getElementById("btnRestar").addEventListener("click", () => {
+            contador--;
+            actualizarVista();
+        });
+
+        document.getElementById("btnReset").addEventListener("click", () => {
+            contador = 0;
+            actualizarVista();
+        });
+    </script>
+</body>
+</html>
